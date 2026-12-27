@@ -1,0 +1,40 @@
+{
+  "name": "codex-usage-monitor",
+  "version": "1.5.0",
+  "description": "Windows status strip for Codex Desktop with per-chat context, generation speed, optional relay billing and a local dashboard.",
+  "author": {
+    "name": "pass-ship-it (based on linqopsx and Shaa-Yyu)"
+  },
+  "homepage": "https://github.com/pass-ship-it/codex-usage-capsule",
+  "repository": "https://github.com/pass-ship-it/codex-usage-capsule",
+  "license": "GPL-3.0-only",
+  "keywords": [
+    "codex",
+    "usage-monitor",
+    "token-tracker",
+    "quota",
+    "dashboard",
+    "cost"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Codex Usage Capsule",
+    "shortDescription": "在 Windows 上跟随当前对话显示速度和上下文，可选中转站美元实扣。",
+    "longDescription": "Windows status strip for Codex Desktop with per-chat context, generation speed, optional relay billing and a local dashboard.",
+    "developerName": "pass-ship-it",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read"
+    ],
+    "websiteURL": "https://github.com/pass-ship-it/codex-usage-capsule",
+    "defaultPrompt": [
+      "查询本对话的上下文和中转站周额度实扣",
+      "Check my 5-hour and weekly quota balance and depletion pace",
+      "Summarize my Codex token usage and estimated cost over the last 7 days"
+    ],
+    "brandColor": "#3B96FF",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg"
+  }
+}

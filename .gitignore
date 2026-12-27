@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Built frontend bundles at repository root (generated via `pnpm run build`)
+/app.js
+/app.css
+/capsule/UsageCapsule.exe
+/capsule/qa/
+
+# Local runtime state & logs
+data/
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Keep private profiles, diagnostics and local keys out of commits
+.env*
+*.pem
+*.key
+*.pfx
+*.ppk
+*.jsonl
+*.db*
+*.sqlite*
+*.pyc
+__pycache__/
+relay.json
+/capsule/.runtime-*
+/dist/

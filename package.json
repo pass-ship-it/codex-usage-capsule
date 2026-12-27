@@ -1,0 +1,71 @@
+{
+  "name": "codex-usage-monitor",
+  "version": "1.5.0",
+  "description": "Windows status strip for Codex Desktop with per-chat context, generation speed, optional relay billing and a local dashboard.",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pass-ship-it/codex-usage-capsule.git"
+  },
+  "homepage": "https://github.com/pass-ship-it/codex-usage-capsule#readme",
+  "keywords": [
+    "codex",
+    "openai",
+    "usage-monitor",
+    "token-tracker",
+    "quota-monitor",
+    "dashboard",
+    "react",
+    "lec-ui"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "bin": {
+    "codex-usage-monitor": "./bin/codex-usage-monitor.js"
+  },
+  "files": [
+    ".codex-plugin/",
+    "assets/",
+    "backend/",
+    "bin/",
+    "capsule/UsageCapsule.exe",
+    "capsule/src/",
+    "capsule/LICENSE",
+    "capsule/app.manifest",
+    "capsule/build.cjs",
+    "docs/statusline-integrations.md",
+    "hooks/",
+    "scripts/",
+    "skills/",
+    "app.js",
+    "app.css",
+    "index.html",
+    "server.js",
+    "Start.ps1",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "capsule/build.ps1",
+    "THIRD_PARTY_NOTICES.txt",
+    "NOTICE.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "start": "node server.js",
+    "build": "node capsule/build.cjs && esbuild src/main.jsx --bundle --minify --outfile=app.js --loader:.woff2=dataurl --loader:.svg=dataurl --jsx=automatic",
+    "prepublishOnly": "pnpm run build",
+    "install:plugin": "node scripts/install-codex-plugin.mjs --name codex-usage-capsule --register",
+    "test": "node --test tests/*.test.mjs",
+    "verify:pack": "node tests/verify-pack.mjs",
+    "notices": "node scripts/collect-licenses.cjs"
+  },
+  "devDependencies": {
+    "@lec-space/icons": "^1.4.0",
+    "@lec-space/ui": "^0.7.1",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "private": true
+}

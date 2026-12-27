@@ -1,0 +1,101 @@
+zh-Hans	en	zh-Hant	ja	ko	fr	de	es	pt
+退出胶囊	Quit capsules	結束膠囊	カプセルを終了	캡슐 종료	Quitter les capsules	Kapseln beenden	Salir de las cápsulas	Sair das cápsulas
+打开用量面板	Open usage dashboard	開啟用量面板	使用状況を開く	사용량 대시보드 열기	Ouvrir le tableau de bord	Nutzungsübersicht öffnen	Abrir panel de uso	Abrir painel de uso
+界面语言	Language	介面語言	表示言語	표시 언어	Langue	Sprache	Idioma	Idioma
+跟随 Codex	Follow Codex	跟隨 Codex	Codex に合わせる	Codex 설정 따르기	Suivre Codex	Wie Codex	Usar idioma de Codex	Usar idioma do Codex
+等待 Codex 前台窗口	Waiting for Codex	等待 Codex 前景視窗	Codex ウィンドウを待機中	Codex 창 대기 중	En attente de Codex	Warte auf Codex	Esperando a Codex	Aguardando o Codex
+等待模型选择器	Waiting for model selector	等待模型選擇器	モデル選択を待機中	모델 선택기 대기 중	En attente du sélecteur de modèle	Warte auf die Modellauswahl	Esperando el selector de modelo	Aguardando o seletor de modelo
+底栏空间不足 · 可收起侧栏	Not enough room · collapse the sidebar	底欄空間不足 · 可收合側欄	スペース不足 · サイドバーを閉じてください	공간 부족 · 사이드바를 접어 주세요	Espace insuffisant · repliez la barre latérale	Zu wenig Platz · Seitenleiste einklappen	Falta espacio · contrae la barra lateral	Pouco espaço · recolha a barra lateral
+正在显示当前对话	Showing current chat	正在顯示目前對話	現在のチャットを表示中	현재 대화 표시 중	Conversation en cours affichée	Aktueller Chat wird angezeigt	Mostrando el chat actual	Exibindo a conversa atual
+等待识别对话	Waiting for chat	等待辨識對話	チャットを待機中	대화 확인 중	En attente du chat	Warte auf Chat	Esperando el chat	Aguardando conversa
+正在读取对话	Loading chat	正在讀取對話	チャット読込中	대화 읽는 중	Chargement du chat	Chat wird geladen	Cargando chat	Carregando conversa
+压缩后待更新	Updating after compaction	壓縮後待更新	圧縮後の更新待ち	압축 후 갱신 대기	Actualisation après compression	Aktualisierung nach Komprimierung	Actualizando tras compactar	Atualizando após compactação
+切换模型后待更新	Updating for new model	切換模型後待更新	モデル変更後の更新待ち	모델 변경 후 갱신 대기	Actualisation du modèle	Warte auf neues Modell	Actualizando modelo	Atualizando modelo
+等待用量	Waiting for usage	等待用量	使用量を待機中	사용량 대기 중	En attente des données	Warte auf Nutzung	Esperando datos de uso	Aguardando dados de uso
+底栏低额度高亮	Highlight low quota	底欄低額度醒目提示	残量低下を強調	낮은 잔여 한도 강조	Signaler un quota faible	Niedriges Kontingent hervorheben	Resaltar cuota baja	Destacar cota baixa
+关闭高亮	Off	關閉醒目提示	オフ	끄기	Désactivé	Aus	Desactivado	Desativado
+退出	Quit	結束	終了	종료	Quitter	Beenden	Salir	Sair
+Codex 胶囊 · 上下文与额度	Codex Capsule · Context and quota	Codex 膠囊 · 上下文與額度	Codex Capsule · コンテキストと残量	Codex Capsule · 컨텍스트 및 한도	Codex Capsule · Contexte et quota	Codex Capsule · Kontext und Kontingent	Codex Capsule · Contexto y cuota	Codex Capsule · Contexto e cota
+Codex 胶囊详情	Codex Capsule details	Codex 膠囊詳情	Codex Capsule の詳細	Codex Capsule 세부 정보	Détails de Codex Capsule	Codex Capsule – Details	Detalles de Codex Capsule	Detalhes do Codex Capsule
+上下文已用 {0}	Context {0} used	上下文已用 {0}	コンテキスト {0} 使用	컨텍스트 {0} 사용	Contexte utilisé {0}	Kontext {0} belegt	Contexto usado {0}	Contexto usado {0}
+已用 {0}	{0} used	已用 {0}	{0} 使用	{0} 사용	{0} utilisé	{0} belegt	{0} usado	{0} usado
+用户	User	使用者	ユーザー	사용자	Utilisateur	Nutzer	Usuario	Usuário
+回复	Replies	回覆	応答	답변	Réponses	Antworten	Respuestas	Respostas
+工具	Tools	工具	ツール	도구	Outils	Tools	Herramientas	Ferramentas
+指令	Instructions	指令	指示	지침	Consignes	Anweisungen	Instrucciones	Instruções
+摘要	Summary	摘要	要約	요약	Résumé	Zusammenfassung	Resumen	Resumo
+未归类	Other	未分類	未分類	미분류	Autres	Sonstiges	Otros	Outros
+用户消息	User messages	使用者訊息	ユーザーメッセージ	사용자 메시지	Messages utilisateur	Nutzernachrichten	Mensajes de usuario	Mensagens do usuário
+助手回复	Assistant replies	助理回覆	アシスタントの応答	어시스턴트 답변	Réponses de l’assistant	Assistentenantworten	Respuestas del asistente	Respostas do assistente
+压缩摘要	Compaction summary	壓縮摘要	圧縮時の要約	압축 요약	Résumé de compression	Komprimierter Verlauf	Resumen de compactación	Resumo de compactação
+{0}点	{0} pp	{0}點	{0} pt	{0}%p	{0} pt	{0} Pp.	{0} pp	{0} pp
+长草稿待估	Long draft	長草稿待估	長文の下書き	긴 초안	Brouillon long	Langer Entwurf	Borrador largo	Rascunho longo
+发出后约 {0}	Est. {0} after send	送出後約 {0}	送信後 約{0}	전송 후 약 {0}	Après envoi ≈ {0}	Nach Senden ca. {0}	Tras enviar ≈ {0}	Após envio ≈ {0}
+额度待更新	Quota pending	額度待更新	残量の更新待ち	한도 갱신 대기	Quota en attente	Kontingent ausstehend	Cuota pendiente	Cota pendente
+{0}剩 {1}	{0}: {1} left	{0}剩 {1}	{0} 残り {1}	{0} 잔여 {1}	{0} : {1} restant	{0}: {1} frei	{0}: queda {1}	{0}: restam {1}
+上次 {0}	Last: {0}	上次 {0}	前回 {0}	이전 {0}	Dernier : {0}	Zuletzt: {0}	Anterior: {0}	Último: {0}
+周	Weekly	週	週間	주간	Hebdo	Woche	Semanal	Semanal
+{0}天	{0}d	{0}天	{0}日	{0}일	{0} j	{0} T.	{0} d	{0} d
+{0}小时	{0}h	{0}小時	{0}時間	{0}시간	{0} h	{0} Std.	{0} h	{0} h
+{0}分钟	{0}m	{0}分鐘	{0}分	{0}분	{0} min	{0} Min.	{0} min	{0} min
+额度	Quota	額度	利用枠	한도	Quota	Kontingent	Cuota	Cota
+重置时间未知	Reset time unknown	重設時間未知	リセット時刻不明	초기화 시간 미상	Réinitialisation inconnue	Rücksetzzeit unbekannt	Reinicio desconocido	Redefinição desconhecida
+等待刷新	Awaiting refresh	等待重新整理	更新待ち	갱신 대기	Actualisation en attente	Warte auf Aktualisierung	Esperando actualización	Aguardando atualização
+上下文组成	Context breakdown	上下文組成	コンテキストの内訳	컨텍스트 구성	Répartition du contexte	Kontextaufteilung	Composición del contexto	Composição do contexto
+账号额度	Account quota	帳號額度	アカウントの利用枠	계정 한도	Quota du compte	Kontokontingent	Cuota de la cuenta	Cota da conta
+已固定 · 再点收起	Pinned · click to close	已固定 · 再點收合	固定中 · クリックで閉じる	고정됨 · 클릭해 닫기	Épinglé · cliquer pour fermer	Angeheftet · zum Schließen klicken	Fijado · clic para cerrar	Fixado · clique para fechar
+点击胶囊固定	Click capsule to pin	點擊膠囊固定	クリックで固定	클릭하여 고정	Cliquer pour épingler	Zum Anheften klicken	Clic para fijar	Clique para fixar
+等待对话返回额度快照	Waiting for a quota snapshot	等待對話傳回額度快照	利用枠の情報を待機中	한도 정보 대기 중	En attente des données de quota	Warte auf Kontingentdaten	Esperando los datos de cuota	Aguardando os dados de cota
+剩余 {0}	{0} left	剩餘 {0}	残り {0}	{0} 남음	{0} restant	{0} frei	Queda {0}	Restam {0}
+{0} 重置	Resets {0}	{0} 重設	{0} にリセット	{0} 초기화	Réinitialisation : {0}	Zurücksetzung: {0}	Se reinicia el {0}	Redefinição: {0}
+已到重置时间	Reset time reached	已到重設時間	リセット時刻到達	초기화 시간 도달	Heure de réinitialisation atteinte	Rücksetzzeit erreicht	Hora de reinicio alcanzada	Prazo de redefinição atingido
+会话额度快照	Quota snapshot	對話額度快照	利用枠の記録	한도 스냅샷	Relevé de quota	Kontingentstand	Registro de cuota	Registro da cota
+点击翻页 {0}/{1}	Next page · {0}/{1}	點擊翻頁 {0}/{1}	次のページ {0}/{1}	다음 페이지 {0}/{1}	Page suivante {0}/{1}	Weiterblättern {0}/{1}	Pasar página {0}/{1}	Próxima página {0}/{1}
+等待读数	Pending	等候讀數	計測待ち	측정 대기	En attente	Ausstehend	Pendiente	Pendente
+{0} 个百分点	{0} pp	{0} 個百分點	{0} ポイント	{0}%p	{0} pt	{0} Pp.	{0} pp	{0} pp
+本轮 {0}   ·   {1} 更新	This turn: {0}   ·   Updated {1}	本輪 {0}   ·   {1} 更新	今回 {0}   ·   {1} 更新	이번 턴 {0}   ·   {1} 갱신	Ce tour : {0}   ·   Actualisé à {1}	Diese Runde: {0}   ·   Stand {1}	Este turno: {0}   ·   Actualizado {1}	Neste turno: {0}   ·   Atualizado {1}
+大条目排行（估算）	Largest items (estimated)	大型項目排行（估算）	大きい項目（推定）	큰 항목 순위 (추정)	Éléments les plus volumineux (estimés)	Größte Einträge (geschätzt)	Elementos mayores (estimación)	Maiores itens (estimativa)
+{0} · 大条目（估算）	{0} · Largest items (estimated)	{0} · 大型項目（估算）	{0} · 大きい項目（推定）	{0} · 큰 항목 (추정)	{0} · Éléments volumineux (estimés)	{0} · Größte Einträge (geschätzt)	{0} · Elementos mayores (estimación)	{0} · Maiores itens (estimativa)
+没有可归类条目	No items in this category	沒有可歸類項目	該当する項目なし	해당 항목 없음	Aucun élément dans cette catégorie	Keine Einträge in dieser Kategorie	Sin elementos en esta categoría	Nenhum item nesta categoria
+最近压缩  {0}	Last compaction: {0}	最近壓縮  {0}	前回の圧縮  {0}	최근 압축  {0}	Dernière compression : {0}	Letzte Komprimierung: {0}	Última compactación: {0}	Última compactação: {0}
+最近请求的 token 总量 / 有效窗口	Latest request tokens / effective window	最近請求的 token 總量 / 有效視窗	直近のトークン数 / 有効ウィンドウ	최근 요청 토큰 수 / 유효 컨텍스트 창	Tokens de la dernière requête / fenêtre effective	Token der letzten Anfrage / effektives Fenster	Tokens de la última solicitud / ventana efectiva	Tokens da última solicitação / janela efetiva
+超过 10 万字符，草稿待估	Draft exceeds 100,000 characters	超過 10 萬字元，草稿待估	下書きが10万文字を超えています	초안이 10만 자를 초과함	Le brouillon dépasse 100 000 caractères	Entwurf länger als 100.000 Zeichen	El borrador supera los 100 000 caracteres	O rascunho excede 100.000 caracteres
+草稿约 {0} tokens · 发出后约 {1}	Draft ≈ {0} tokens · After send ≈ {1}	草稿約 {0} tokens · 送出後約 {1}	下書き 約{0} トークン · 送信後 約{1}	초안 약 {0}토큰 · 전송 후 약 {1}	Brouillon ≈ {0} tokens · Après envoi ≈ {1}	Entwurf ca. {0} Token · Nach Senden ca. {1}	Borrador ≈ {0} tokens · Tras enviar ≈ {1}	Rascunho ≈ {0} tokens · Após envio ≈ {1}
+分类按可见文本估算，差额计入未归类	Estimates use visible text. The remainder is Other.	分類依可見文字估算，差額計入未分類	表示テキストから推定し、差分は未分類に計上	보이는 텍스트로 추정하며 차이는 미분류에 포함	Estimation sur le texte visible. Le reste figure dans « Autres ».	Schätzung aus sichtbarem Text. Differenz unter „Sonstiges“.	Estimación del texto visible. La diferencia figura en «Otros».	Estimativa pelo texto visível. A diferença aparece em «Outros».
+点分类可筛选排行，再点一次查看全部	Click a category to filter; click again to show all.	點擊分類以篩選，再點一次顯示全部	分類をクリックして絞り込み、再度クリックして全件表示	분류를 클릭해 필터링하고 다시 클릭해 전체 보기	Cliquez sur une catégorie pour filtrer, puis à nouveau pour tout voir.	Kategorie zum Filtern anklicken, erneut für alle Einträge.	Haz clic en una categoría para filtrar y otra vez para ver todo.	Clique na categoria para filtrar e novamente para ver tudo.
+调用 {0}	Call: {0}	呼叫 {0}	呼び出し: {0}	호출: {0}	Appel : {0}	Aufruf: {0}	Llamada: {0}	Chamada: {0}
+返回 {0}	Result: {0}	傳回 {0}	結果: {0}	결과: {0}	Résultat : {0}	Ergebnis: {0}	Resultado: {0}	Resultado: {0}
+工具定义 {0}	Tool definition: {0}	工具定義 {0}	ツール定義: {0}	도구 정의: {0}	Définition d’outil : {0}	Tooldefinition: {0}	Definición: {0}	Definição: {0}
+基础指令	Base instructions	基礎指令	基本指示	기본 지침	Consignes de base	Grundanweisungen	Instrucciones base	Instruções básicas
+{0} · 第 {1} 项	{0} · Item {1}	{0} · 第 {1} 項	{0} · 項目 {1}	{0} · 항목 {1}	{0} · Élément {1}	{0} · Eintrag {1}	{0} · Elemento {1}	{0} · Item {1}
+用量与统计	Usage & stats	用量與統計	使用量と統計	사용량 및 통계	Usage et statistiques	Nutzung und Statistik	Uso y estadísticas	Uso e estatísticas
+Token 用量	Token usage	Token 用量	トークン使用量	토큰 사용량	Tokens utilisés	Tokenverbrauch	Uso de tokens	Uso de tokens
+缓存命中	Cache hit rate	快取命中率	キャッシュヒット率	캐시 적중률	Taux de cache	Cache-Trefferquote	Aciertos de caché	Acertos de cache
+未缓存输入	Uncached input	未快取輸入	未キャッシュ入力	캐시되지 않은 입력	Entrée hors cache	Ungecachte Eingabe	Entrada sin caché	Entrada sem cache
+缓存读取	Cached input	快取讀取	キャッシュ入力	캐시 입력	Entrée en cache	Eingabe aus Cache	Entrada en caché	Entrada em cache
+输出	Output	輸出	出力	출력	Sortie	Ausgabe	Salida	Saída
+会话统计	Session statistics	工作階段統計	セッション統計	세션 통계	Statistiques de session	Sitzungsstatistik	Estadísticas de sesión	Estatísticas da sessão
+{0} 轮 · {1} 步	{0} turns · {1} steps	{0} 輪 · {1} 步	{0} ターン · {1} ステップ	{0}턴 · {1}단계	{0} tours · {1} étapes	{0} Runden · {1} Schritte	{0} turnos · {1} pasos	{0} turnos · {1} etapas
+模型活动用时	Model activity time	模型活動時間	モデルの処理時間	모델 활동 시간	Temps d’activité du modèle	Modellaktivität	Tiempo de actividad del modelo	Tempo de atividade do modelo
+工具调用用时	Tool call time	工具呼叫時間	ツール実行時間	도구 호출 시간	Temps des outils	Werkzeuglaufzeit	Tiempo de herramientas	Tempo de ferramentas
+平均首 token（TTFT）	Mean time to first token (TTFT)	平均首 token（TTFT）	平均初回トークン時間（TTFT）	평균 첫 토큰 시간 (TTFT)	Délai moyen du premier token (TTFT)	Mittlere Zeit bis zum ersten Token (TTFT)	Tiempo medio al primer token (TTFT)	Tempo médio até o primeiro token (TTFT)
+输出速度（TPS）	Output speed (TPS)	輸出速度（TPS）	出力速度（TPS）	출력 속도 (TPS)	Vitesse de sortie (TPS)	Ausgabegeschwindigkeit (TPS)	Velocidad de salida (TPS)	Velocidade de saída (TPS)
+仅统计有计量记录的事件	Based on events with recorded measurements.	僅統計有計量記錄的事件	計測データのあるイベントのみ集計	측정값이 있는 이벤트만 집계	Seuls les événements mesurés sont inclus.	Nur Ereignisse mit Messwerten werden gezählt.	Solo se incluyen eventos con mediciones.	Somente eventos com medições são incluídos.
+本对话实扣	Billed for this chat	本對話實扣	このチャットの請求額	이 대화의 차감액	Coût réel de ce chat	Abzug für diesen Chat	Cobro por este chat	Valor cobrado neste chat
+实扣	Billed	實扣	請求額	차감액	Facturé	Abzug	Cobrado	Cobrado
+部分	Partial	部分	一部	일부	Partiel	Teilbetrag	Parcial	Parcial
+核对中	Checking	核對中	確認中	확인 중	Vérification	Prüfung	Verificando	Verificando
+待结算	Pending	待結算	精算待ち	정산 대기	En attente	Ausstehend	Pendiente	Pendente
+暂不可用	Unavailable	暫時無法使用	取得不可	사용 불가	Indisponible	Nicht verfügbar	No disponible	Indisponível
+已核对请求	Verified requests	已核對請求	確認済みのリクエスト	확인된 요청	Requêtes vérifiées	Geprüfte Anfragen	Solicitudes verificadas	Solicitações verificadas
+其中中转补记	Included relay-only charges	其中中轉補記	うち中継側のみの記録	중계 서버에만 기록된 금액	Dont ajouts du relais	Davon nur beim Relay erfasst	De los cuales solo en el relé	Dos quais só no retransmissor
+中转周额度扣减	Weekly relay quota deduction	中轉週額度扣減	中継の週間利用枠からの差引額	중계 서버 주간 한도 차감액	Déduction du quota hebdomadaire du relais	Abzug vom Wochenkontingent des Relays	Descuento de la cuota semanal del relé	Desconto da cota semanal do retransmissor
+更新于 {0}	Updated {0}	更新於 {0}	{0} 更新	{0} 업데이트	Mis à jour à {0}	Aktualisiert um {0}	Actualizado a las {0}	Atualizado às {0}
+仅统计已核实的扣减	Only verified deductions are included.	僅計入已核實的扣減	確認済みの差引額のみ集計	확인된 차감액만 포함됩니다	Seules les déductions vérifiées sont incluses.	Nur bestätigte Abzüge sind enthalten.	Solo se incluyen deducciones verificadas.	Apenas deduções verificadas estão incluídas.
+上次	Last	上次	前回	이전	Précédent	Zuletzt	Anterior	Anterior
+重新核账	Recheck charges	重新核帳	請求額を再確認	차감액 다시 확인	Revérifier les frais	Abzüge erneut prüfen	Volver a verificar los cobros	Verificar cobranças novamente
+退出浮层	Quit overlay	結束浮層	オーバーレイを終了	오버레이 종료	Quitter la superposition	Overlay beenden	Cerrar superposición	Fechar sobreposição
+上下文与美元实扣	Context and USD charges	上下文與美元實扣	コンテキストと米ドル請求額	컨텍스트 및 달러 차감액	Contexte et frais en USD	Kontext und Abzüge in USD	Contexto y cobros en USD	Contexto e cobranças em USD
+等待新请求	Waiting for a new request	等待新請求	新しいリクエスト待ち	새 요청 대기	En attente d’une nouvelle requête	Warte auf neue Anfrage	Esperando una nueva solicitud	Aguardando nova solicitação
+未配置中转	Relay not configured	尚未設定中轉	中継未設定	중계 서버 미설정	Relais non configuré	Relay nicht konfiguriert	Relé sin configurar	Retransmissor não configurado
+随 Codex 退出	Quit when Codex closes	隨 Codex 結束	Codex と同時に終了	Codex와 함께 종료	Quitter à la fermeture de Codex	Mit Codex beenden	Salir al cerrar Codex	Sair ao fechar o Codex

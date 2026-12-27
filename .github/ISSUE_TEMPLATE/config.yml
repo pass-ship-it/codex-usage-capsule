@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability
+    url: https://github.com/pass-ship-it/codex-usage-capsule/blob/main/SECURITY.md
+    about: Please review our security policy before reporting security issues.
