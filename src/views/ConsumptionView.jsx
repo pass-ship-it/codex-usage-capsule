@@ -13,19 +13,24 @@ import { Choices, Metric, ModelsTable, Panel } from '../components/Common'
 import { ActivityHeatmap } from '../components/ActivityHeatmap'
 import { fmtCurrency, fmtUsd, fmtDate, fmtPercent, fmtTokens, getRangeBounds, hitRate } from '../utils/format'
 import { useI18n } from '../utils/i18n'
+import { usageApp } from '../utils/dashboardTransport'
 import { buildShareCardSvg, renderShareCardPng } from '../utils/shareCard'
 import { buildHeatmap, summarize, summarizeGuardian } from '../../backend/consumption.mjs'
 
 async function download(format, source, range, bounds, t) {
   try {
     const params = new URLSearchParams({ format, source, range: 'custom', ...bounds })
-    const response = await fetch('/api/export?' + params)
-    if (!response.ok) throw new Error(String(response.status))
-    const link = document.createElement('a')
-    link.href = URL.createObjectURL(await response.blob())
-    link.download = range === 'all' ? `codex-all-${fmtDate(bounds.to)}.${format}` : `codex-${fmtDate(bounds.from)}-${fmtDate(bounds.to)}.${format}`
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(link.href), 30000)
+    if (usageApp) {
+      await usageApp.exportFile(params.toString())
+    } else {
+      const response = await fetch('/api/export?' + params)
+      if (!response.ok) throw new Error(String(response.status))
+      const link = document.createElement('a')
+      link.href = URL.createObjectURL(await response.blob())
+      link.download = range === 'all' ? `codex-all-${fmtDate(bounds.to)}.${format}` : `codex-${fmtDate(bounds.from)}-${fmtDate(bounds.to)}.${format}`
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000)
+    }
     toast.success(t(`Exported ${format.toUpperCase()}`, `${format.toUpperCase()} 已导出`))
   } catch (err) { toast.error(t(`Export failed: ${err.message}`, `导出失败：${err.message}`)) }
 }
@@ -132,11 +137,11 @@ export function ConsumptionView({ overview, effectiveAccount, settings, inspect 
         <Group gap={6}><Choices label={t('Source', '来源')} items={sources} value={source} onChange={setSource} />
           <Choices label={t('Chart metric', '图表指标')} items={{ tokens: 'Tokens', cost: t('Cost', '费用') }} value={metric} onChange={setMetric} /></Group>
         <Group gap={4}>
-          <Button size="sm" variant="secondary" disabled={!bounds || !data} icon={<Download size={14} />}
+          {!usageApp && <Button size="sm" variant="secondary" disabled={!bounds || !data} icon={<Download size={14} />}
             onClick={() => downloadShareCard({ data, range, rangeLabel: ranges[range], sourceLabel: sources[source], bounds, settings, dark, isEn }, t)}>
             {t('Share Card', '分享卡片')}
-          </Button>
-          {['csv', 'json'].map(f => <Button key={f} size="sm" disabled={!bounds} icon={<Download size={14} />}
+          </Button>}
+          {(!usageApp || usageApp.exportFile) && ['csv', 'json'].map(f => <Button key={f} size="sm" disabled={!bounds} icon={<Download size={14} />}
             onClick={() => download(f, source, range, bounds, t)}>{f.toUpperCase()}</Button>)}
         </Group>
       </Group>

@@ -216,7 +216,7 @@ function createTimeRanges() {
   return { include, get ms() { return ranges.length ? total : null } }
 }
 
-function createFileParser(initialMtimeMs, fileKey) {
+function createFileParser(initialMtimeMs, fileKey, usePromptTitles = true) {
   const meta = { id: null, source: 'cli', accountTag: null, cwd: null, originator: null, cliVersion: null }
   const context = createContextMeter()
   const modelTime = createTimeRanges(), toolTime = createTimeRanges()
@@ -238,7 +238,7 @@ function createFileParser(initialMtimeMs, fileKey) {
     context.parts.item(p)
     let key, size
     if (p.type === 'message' && ['assistant', 'user'].includes(p.role)) {
-      if (p.role === 'user') promptTitle ??= titleFromPrompt(p.content ?? p.message)
+      if (usePromptTitles && p.role === 'user') promptTitle ??= titleFromPrompt(p.content ?? p.message)
       key = p.role === 'user' ? 'userInput' : 'assistant'
       size = length(p.content)
     } else if (p.type === 'reasoning') {
@@ -356,7 +356,7 @@ function createFileParser(initialMtimeMs, fileKey) {
           break
         }
         case 'user_message':
-          promptTitle ??= titleFromPrompt(p.message ?? p.content)
+          if (usePromptTitles) promptTitle ??= titleFromPrompt(p.message ?? p.content)
           break
         case 'task_started':
           context.startTurn(text(p.turn_id))
@@ -557,7 +557,7 @@ function createResetTracker() {
   }
 }
 
-function createScanner(explicitHome) {
+function createScanner(explicitHome, { usePromptTitles = true } = {}) {
   const cache = new Map()
   let trackResets = createResetTracker()
   let index, pending, cachedHome
@@ -627,7 +627,7 @@ function createScanner(explicitHome) {
             parsedFiles++
             incrementalFiles++
           } else {
-            const parser = createFileParser(mtimeMs, file)
+            const parser = createFileParser(mtimeMs, file, usePromptTitles)
             const offset = await readAppendedRecords(file, 0, parser.visit)
             const cold = nowWall - mtimeMs > COLD_FILE_AGE_MS
             entry = {

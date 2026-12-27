@@ -57,6 +57,8 @@ body {
   font: .78125rem/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
   font-variant-numeric: tabular-nums;
 }
+:root[data-usage-panel] { overscroll-behavior-y: contain; }
+:root[data-usage-panel] #root { min-height: 100dvh; }
 button, input, table, strong { font-variant-numeric: tabular-nums; }
 button { cursor: pointer; }
 button:disabled { cursor: default; }

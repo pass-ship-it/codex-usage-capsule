@@ -9,6 +9,8 @@ import { Combobox, ComboboxControl, ComboboxInput, ComboboxTrigger, ComboboxCont
 import { Moon, Sun, RefreshCw, Search, X, CircleDot, ListOrdered, Settings } from '@lec-space/icons/ui'
 import { fmtDate, fmtTokens } from '../utils/format'
 import { useI18n } from '../utils/i18n'
+import { usageApp } from '../utils/dashboardTransport'
+import logo from '../../assets/logo.svg'
 import { stripMarkup, bindStrip } from '../../backend/session-ui.mjs'
 
 function ConversationStrip({ session, dark }) {
@@ -122,8 +124,9 @@ export function Header({ overview, session, auto, followForeground, pinned, pin,
     <div className="container">
       <div className="inline top-line">
         {['overview', 'details'].includes(view) ? <SessionPicker {...{ sessions, auto, followForeground, pinned, pin }} /> :
-          <div className="inline brand"><img src="/favicon.ico" alt="" width="20" height="20" />
-            <h1 className="truncate">Usage Monitor <span className="muted">· Codex</span></h1></div>}
+          <div className="inline brand"><img src={usageApp ? logo : '/favicon.ico'} alt="" width="20" height="20" />
+            <h1 className="truncate">{usageApp ? t('Usage Dashboard', '用量面板') :
+              <>Usage Monitor <span className="muted">· Codex</span></>}</h1></div>}
         <Group gap={2} wrap="nowrap" className="shell-actions">
           {overview?.demo && <Tag tone="purple" size="sm">Demo</Tag>}
           <Tag tone={tone} size="sm"

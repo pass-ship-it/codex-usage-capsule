@@ -1,10 +1,11 @@
 import { createContext, useContext } from 'react'
+import { usageApp } from './dashboardTransport'
 import { exact, fmtCountdown, fmtDuration, fmtSec, sourceLabel, speedStatusLabel } from './format'
 
 export const I18nContext = createContext({ lang: 'en', isEn: true, t: (en) => en })
 
 export function resolveLang(setting) {
-  const query = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('lang') : null
+  const query = !usageApp && typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('lang') : null
   if (query === 'en' || query === 'zh-CN') return query
   if (setting === 'en' || setting === 'zh-CN') return setting
   const nav = typeof navigator !== 'undefined' ? (navigator.language || '') : ''

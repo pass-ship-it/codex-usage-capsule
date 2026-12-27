@@ -173,6 +173,12 @@ test('dry-run, runtime-only copy, marketplace merge and repeat installation', t 
   assert.ok(!fs.existsSync(dest))
   assert.equal(fs.readFileSync(marketplace, 'utf8'), original)
   install(...args)
+  const sidebar = json(path.join(dest, '.mcp.json')).mcpServers['usage-capsule']
+  assert.equal(sidebar.command, process.execPath)
+  assert.equal(sidebar.cwd, dest)
+  assert.deepEqual(sidebar.args, [path.join(dest, 'bin/sidebar-mcp.cjs')])
+  assert.ok(fs.existsSync(sidebar.args[0]))
+  assert.ok(fs.existsSync(path.join(dest, 'backend/sidebar-bridge.js')))
   assert.ok(fs.existsSync(path.join(dest, 'backend/reset-radar.js')))
   assert.ok(fs.existsSync(path.join(dest, 'backend/relay-query.py')))
   assert.ok(fs.existsSync(path.join(dest, 'backend/relay-billing.js')))
@@ -180,7 +186,7 @@ test('dry-run, runtime-only copy, marketplace merge and repeat installation', t 
   assert.ok(fs.existsSync(path.join(dest, 'capsule/LICENSE')))
   assert.ok(fs.existsSync(path.join(dest, 'backend/capsule.js')))
   if (process.platform === 'win32') assert.ok(fs.existsSync(path.join(dest, 'capsule/UsageCapsule.exe')))
-  const allowed = ['.codex-plugin', 'assets', 'hooks', 'skills', 'bin', 'backend', 'capsule', 'server.js', 'index.html',
+  const allowed = ['.codex-plugin', '.mcp.json', 'assets', 'hooks', 'skills', 'bin', 'backend', 'capsule', 'server.js', 'index.html',
     'app.js', 'app.css', 'Start.ps1', 'scripts', 'LICENSE', 'README.md', 'README.zh-CN.md', 'SECURITY.md', 'NOTICE.md', 'THIRD_PARTY_NOTICES.txt', 'package.json']
   assert.deepEqual(fs.readdirSync(dest).sort(), allowed.sort())
   assert.deepEqual(fs.readdirSync(path.join(dest, 'scripts')), ['dock-follower.ps1'])

@@ -13,6 +13,7 @@ import { Check, Copy, ExternalLink } from '@lec-space/icons/ui'
 import { Choices, Panel } from '../components/Common'
 import { fmtTime } from '../utils/format'
 import { useI18n } from '../utils/i18n'
+import { usageApp } from '../utils/dashboardTransport'
 import { defaultRadarUrl, isCodexResetUrl, validRadarUrl } from '../../backend/reset-radar-url'
 
 const swatches = ['#3b96ff', '#6565ed', '#a764ef', '#eb527a', '#ed8826', '#15a96e', '#05a4ac']
@@ -252,13 +253,13 @@ function Appearance({ settings, updateSettings, paused, setPaused, overview, fol
         <Switch size="sm" aria-label={t('Auto Refresh', '自动刷新')} checked={!paused} onCheckedChange={on => setPaused(!on)} />
       </FormRow>
       {row(t('Refresh Interval', '刷新间隔'), 'refreshInterval', { 3: t('3s', '3秒'), 5: t('5s', '5秒'), 10: t('10s', '10秒'), 30: t('30s', '30秒'), 60: t('60s', '60秒') })}
-      {!overview.demo && <CapsuleSetting capsule={overview.capsule} enabled={settings.capsuleEnabled}
+      {!usageApp && !overview.demo && <CapsuleSetting capsule={overview.capsule} enabled={settings.capsuleEnabled}
         updateSettings={updateSettings} followForeground={followForeground} />}
-      <FormRow className="setting" label={t('Auto-open side dock on startup', '首次保活自动弹侧栏窗')}
+      {!usageApp && <FormRow className="setting" label={t('Auto-open side dock on startup', '首次保活自动弹侧栏窗')}
         description={t('Open a 420px docked companion window on the right edge when Codex starts the monitor service.', 'Codex 首次拉起监控服务时，自动在屏幕右侧打开 420px 独立贴边小窗（已打开时不重复弹）')}>
         <Switch size="sm" aria-label={t('Auto-open side dock on startup', '首次保活自动弹侧栏窗')} checked={settings.autoOpenDocked}
           onCheckedChange={autoOpenDocked => updateSettings({ autoOpenDocked })} />
-      </FormRow>
+      </FormRow>}
     </GroupBox>
     <GroupBox title={t('Accent Color', '品牌强调色')}>
       <FormRow className="setting" label={t('Current Color', '当前颜色')} description={settings.accentColor}>
@@ -274,8 +275,8 @@ function Appearance({ settings, updateSettings, paused, setPaused, overview, fol
             onClick={() => updateSettings({ accentColor: color })}>{t('Apply Color', '应用颜色')}</Button></Stack>
       </FormRow>
     </GroupBox>
-    <RadarSettings {...{ settings, updateSettings, demo: overview.demo }} />
-    <UpdateSettings version={overview.version} demo={overview.demo} />
+    {!usageApp && <RadarSettings {...{ settings, updateSettings, demo: overview.demo }} />}
+    {!usageApp && <UpdateSettings version={overview.version} demo={overview.demo} />}
   </div>
 }
 
@@ -341,24 +342,25 @@ function Service({ overview: o, rescan, shutdown }) {
   const { t, duration } = useI18n()
   const [confirm, setConfirm] = useState(false)
   const diagnostics = {
-    [t('Codex Log Directory', 'Codex 日志目录')]: o.codexHome,
+    ...(!usageApp && { [t('Codex Log Directory', 'Codex 日志目录')]: o.codexHome }),
     [t('Scanned Files', '已扫描文件数')]: o.totalFiles,
     [t('Valid Sessions', '有效会话数')]: o.sessions.length,
     [t('Safety Review Calls', '安全审查记录数')]: o.safety.totalCalls,
     [t('Last Scan Latency', '上次扫描耗时')]: `${o.scanMs} ms`,
     [t('Incremental Tail Parses', '增量尾部解析次数')]: o.incrementalFiles ?? 0,
     [t('Skipped Files', '跳过文件数')]: o.skipped,
-    [t('Server Uptime', '服务运行时长')]: duration(o.uptimeSec * 1000)
+    ...(usageApp ? { [t('Version', '插件版本')]: o.version }
+      : { [t('Server Uptime', '服务运行时长')]: duration(o.uptimeSec * 1000) })
   }
   return <div className="dashboard">
     <GroupBox title={t('Scanner Diagnostics', '日志诊断')}>{Object.entries(diagnostics).map(([label, value]) =>
       <FormRow key={label} label={label} className="setting"><span className="path">{value}</span></FormRow>)}</GroupBox>
-    <GroupBox title={t('Local Service', '本地服务')}>
+    <GroupBox title={usageApp ? t('Session Index', '会话索引') : t('Local Service', '本地服务')}>
       <FormRow label={t('Rebuild Index', '重建索引')} className="setting"><Button onClick={rescan}>{t('Force Full Rescan', '强制全量重扫')}</Button></FormRow>
-      <FormRow label={t('Stop Service', '停止服务')} description={t('All connected dashboard windows will disconnect.', '所有监控窗口将断开连接。')} className="setting">
+      {!usageApp && <FormRow label={t('Stop Service', '停止服务')} description={t('All connected dashboard windows will disconnect.', '所有监控窗口将断开连接。')} className="setting">
         {confirm ? <Group><Button onClick={() => setConfirm(false)}>{t('Cancel', '取消')}</Button><Button variant="destructive" onClick={shutdown}>{t('Confirm Stop', '确认停止')}</Button></Group> :
           <Button variant="destructive" onClick={() => setConfirm(true)}>{t('Stop Local Monitor', '停止本地监控服务')}</Button>}
-      </FormRow>
+      </FormRow>}
     </GroupBox>
   </div>
 }
@@ -368,7 +370,8 @@ export function SettingsView(props) {
   const [tab, setTab] = useState('general')
   const Tab = { general: Appearance, prices: Pricing, logs: Service }[tab]
   return <Stack gap="sm">
-    <Choices label={t('Settings', '控制中心')} items={{ general: t('General', '常规与外观'), prices: t('Pricing', '费用与单价'), logs: t('Service & Logs', '日志与服务') }} value={tab} onChange={setTab} />
+    <Choices label={t('Settings', '控制中心')} items={{ general: t('General', '常规与外观'), prices: t('Pricing', '费用与单价'),
+      logs: usageApp ? t('Diagnostics', '日志诊断') : t('Service & Logs', '日志与服务') }} value={tab} onChange={setTab} />
     <Tab {...props} />
   </Stack>
 }

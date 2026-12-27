@@ -1,15 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from '@lec-space/ui/toast'
 import { resolveLang } from '../utils/i18n'
+import { request, usageApp } from '../utils/dashboardTransport'
 import { selectMonitorSession } from '../utils/sessionSelection'
 import { isLowQuota } from '../../backend/consumption.mjs'
-
-async function request(route, options) {
-  const response = await fetch('/api/' + route, options)
-  if (response.status === 304) return { notModified: true }
-  if (!response.ok) throw new Error(`HTTP ${response.status}`)
-  return { notModified: false, data: await response.json(), etag: response.headers.get('etag') }
-}
 
 export function useMonitorData(view) {
   const [overview, setOverview] = useState(null)
@@ -33,7 +27,7 @@ export function useMonitorData(view) {
   const settings = Object.assign({}, overview?.settings, ...pending)
   localeRef.current = settings.locale || 'auto'
   const trNow = (en, zh) => (resolveLang(localeRef.current) !== 'zh-CN' ? en : zh)
-  const { session, auto, followForeground } = selectMonitorSession(overview, pinned, settings.capsuleEnabled)
+  const { session, auto, followForeground } = selectMonitorSession(overview, pinned, !usageApp && settings.capsuleEnabled)
   const accounts = overview?.accounts || []
   const effectiveAccount = accounts.find(a => a.accountTag === selectedAccount)
     || accounts.find(a => a.accountTag === session?.accountTag)
@@ -50,7 +44,7 @@ export function useMonitorData(view) {
   })
   // Wait for confirmed settings so a pending URL edit never refreshes the old feed.
   const radarPending = pending.some(p => 'resetRadarEnabled' in p || 'resetRadarUrl' in p)
-  const radarKey = !overview || radarPending || (!overview.demo && !settings.resetRadarEnabled && !localReset)
+  const radarKey = usageApp || !overview || radarPending || (!overview.demo && !settings.resetRadarEnabled && !localReset)
     ? null : JSON.stringify([overview.demo, settings.resetRadarEnabled, settings.resetRadarUrl, localReset])
   const radar = radarState?.key === radarKey ? radarState : null
   const radarVisible = !!radarKey && !hidden && !stopped && view === 'overview'
@@ -128,7 +122,7 @@ export function useMonitorData(view) {
   // Follow the window independently of the full log scan interval. Only the
   // state and ID are read here, and polling stops with the dashboard.
   useEffect(() => {
-    if (!overview?.capsule?.available || !settings.capsuleEnabled || paused || stopped || hidden) return
+    if (usageApp || !overview?.capsule?.available || !settings.capsuleEnabled || paused || stopped || hidden) return
     let current
     const timer = setInterval(async () => {
       if (current || active.current) return
@@ -155,7 +149,7 @@ export function useMonitorData(view) {
 
   // Serialize writes and layer unsaved patches above the latest confirmed snapshot.
   function updateSettings(patch) {
-    if (patch.locale && typeof window !== 'undefined') {
+    if (!usageApp && patch.locale && typeof window !== 'undefined') {
       const url = new URL(window.location.href)
       if (url.searchParams.has('lang')) {
         url.searchParams.delete('lang')

@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.6.0] - 2026-12-27
+
+- Added **用量面板** to Customize sidebar on compatible Codex Desktop versions. Open the existing dashboard inside Codex with a local MCP connection.
+- Added `--sidebar` installation via the Codex CLI, an embedded view with local preferences and exports, and compressed transfers for large usage histories.
+- Added tests for plugin discovery, app communication, restricted settings and exports. The standalone Windows strip and optional relay billing remain available.
+
 ## [1.5.0] - 2026-12-27
 
 First independent release of **Codex Usage Capsule** by pass-ship-it.

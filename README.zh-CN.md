@@ -9,7 +9,7 @@
 ## 快速使用
 
 1. 在装有 .NET Framework 4.8 的 Windows x64 电脑上打开 Codex，进入一段已经收到回复的对话。
-2. 在 [Releases](https://github.com/pass-ship-it/codex-usage-capsule/releases) 下载文件名以 `win-x64.zip` 结尾的压缩包。可在 PowerShell 运行 `Get-FileHash .\codex-usage-capsule-1.5.0-win-x64.zip`，与 `SHA256SUMS.txt` 中的值核对。
+2. 在 [Releases](https://github.com/pass-ship-it/codex-usage-capsule/releases) 下载文件名以 `win-x64.zip` 结尾的压缩包。可在 PowerShell 运行 `Get-FileHash .\codex-usage-capsule-1.6.0-win-x64.zip`，与 `SHA256SUMS.txt` 中的值核对。
 3. 完整解压到自己可写的目录，双击 **`capsule\UsageCapsule.exe`**。程序未做数字签名。单独使用浮层无需安装 Node.js 或注册插件。
 
 右键状态条或系统托盘图标可切换语言和退出。切到其他应用时状态条隐藏，关闭全部 Codex 窗口后稍等片刻会自动退出。没有开机自启或会话启动钩子。浮层通过 Windows UI 自动化识别输入区，运行时有一个独立进程，不会修改 Codex 客户端。
@@ -24,7 +24,21 @@
 
 [未配置中转的示例](docs/no-relay.png) · [启用中转的示例](docs/relay.png) · 示意数据均由测试生成。
 
-## 可选的面板和插件
+## 把「用量面板」加到 Codex 左侧边栏
+
+只用边栏时可以跳过启动浮层的步骤。需要支持插件应用和「自定义边栏」的 Codex 桌面端、Node.js 22.12 或更高版本，以及支持 `codex plugin` 的 Codex CLI。确认能在 PowerShell 中运行 `codex.exe`，然后在 **win-x64.zip 的解压目录**执行
+
+```powershell
+node scripts/install-codex-plugin.mjs --no-build --sidebar
+```
+
+在 Codex 左侧选择 **更多 → 自定义边栏 → 勾选「用量面板」 → 完成**。如果列表里没有该项，请完全退出并重新打开 Codex。安装命令会在 Codex 主目录下添加本地插件市场 `usage-local` 并安装插件。需要卸载时执行 `codex plugin remove codex-usage-capsule@usage-local`。
+
+点击「用量面板」即可在 Codex 内查看实时监控、用量统计、调用明细和控制中心。面板默认显示最近活跃的会话，可以手动选择其他会话。面板按单价估算费用，中转实扣仍在独立浮层中查看。
+
+Codex 会管理插件的本地 Node.js 进程。打开或刷新面板时按需读取本机日志，不另开浮窗或 HTTP 服务，不调用模型。分享截图或导出数据前请检查会话名称等[隐私信息](SECURITY.md)。
+
+## 可选的浏览器面板和命令行
 
 安装 Node.js 22.12 或更高版本后，在解压目录执行以下命令。浏览器打开第一条命令返回的本地地址，默认是 `http://127.0.0.1:48731/`。独立浮层和面板管理的浮层共享一个实例，一次选用一种即可。
 
@@ -35,7 +49,7 @@ node bin/codex-usage-monitor.js summary --range 7d --json
 node bin/codex-usage-monitor.js stop
 ```
 
-要注册本地插件，可执行 `node scripts/install-codex-plugin.mjs --no-build --name codex-usage-capsule --register`，再到 Codex 插件页启用。该命令会复制运行文件并更新本地插件市场。在 Codex 会话内执行 `node bin/codex-usage-monitor.js conversation --json` 可通过环境变量 `CODEX_THREAD_ID` 查询当前对话。只在配置可信中转站后才使用 `--relay`。
+在 Codex 会话内执行 `node bin/codex-usage-monitor.js conversation --json` 可通过环境变量 `CODEX_THREAD_ID` 查询当前对话。只在配置可信中转站后才使用 `--relay`。
 
 [源码构建和测试](README.md#build-and-test) · [打包说明](docs/releasing.md) · [更新记录](CHANGELOG.md)
 

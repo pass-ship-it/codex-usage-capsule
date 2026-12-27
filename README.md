@@ -9,7 +9,7 @@ Follow the active Codex Desktop chat on Windows. A small overlay next to the mod
 ## Start on Windows
 
 1. Open Codex Desktop on **Windows x64** with .NET Framework 4.8. Open a conversation that has received a reply.
-2. Download the **win-x64.zip** asset in [Releases](https://github.com/pass-ship-it/codex-usage-capsule/releases). Compare its SHA-256 with `SHA256SUMS.txt` using `Get-FileHash .\codex-usage-capsule-1.5.0-win-x64.zip`.
+2. Download the **win-x64.zip** asset in [Releases](https://github.com/pass-ship-it/codex-usage-capsule/releases). Compare its SHA-256 with `SHA256SUMS.txt` using `Get-FileHash .\codex-usage-capsule-1.6.0-win-x64.zip`.
 3. Extract the entire archive to a folder you control. Double-click **`capsule\UsageCapsule.exe`**. The executable is unsigned. The standalone strip needs no Node.js runtime or registration.
 
 Right-click the strip or its tray icon for language settings and exit. It hides when Codex loses focus and exits shortly after all Codex windows close. No startup task or chat startup hook is installed. It runs as one separate process and uses Windows UI Automation. It does not patch Codex.
@@ -27,7 +27,21 @@ The account percentages come from Codex usage records. They are never converted 
 
 [Optional relay setup](docs/relay.md) · [Default example](docs/no-relay.png) · [Relay example](docs/relay.png). All previews use synthetic data.
 
-## Optional dashboard, CLI and plugin
+## Add the dashboard to the Codex sidebar
+
+You can use the dashboard without starting the strip. Use a Codex Desktop version with **Customize sidebar** and support for plugin apps, Node.js 22.12+ and the Codex CLI with `codex plugin` support. On Windows, make sure `codex.exe` is on PATH. From the extracted **win-x64.zip** directory run
+
+```powershell
+node scripts/install-codex-plugin.mjs --no-build --sidebar
+```
+
+In Codex choose **More → Customize sidebar → 用量面板 → Done**. Fully quit and reopen Codex if the entry is missing. The installer adds the local `usage-local` marketplace under your Codex home and installs the plugin. To uninstall it, run `codex plugin remove codex-usage-capsule@usage-local`.
+
+The in-app view opens on the most recently active session. You can choose a session, explore usage and calls, and change display and pricing preferences. Dashboard costs are estimates. The standalone strip supports verified relay deductions.
+
+Codex manages a local Node.js process for the plugin. Opening or refreshing the dashboard reads local logs on demand without starting an HTTP listener, opening a floating window or making model calls. See [privacy details](SECURITY.md) before sharing screenshots or exports.
+
+## Optional browser dashboard and CLI
 
 With Node.js 22.12+ in PATH, run from the extracted directory. The dashboard listens on `127.0.0.1:48731` by default. Use the URL printed by the first command. The standalone strip and the optional dashboard-managed overlay share one instance, so use only one overlay at a time.
 
@@ -38,7 +52,7 @@ node bin/codex-usage-monitor.js summary --range 7d --json
 node bin/codex-usage-monitor.js stop
 ```
 
-To register an optional local skill, run `node scripts/install-codex-plugin.mjs --no-build --name codex-usage-capsule --register` and enable it in Codex Plugins. This copies the runtime under the Codex home directory and updates your local marketplace. The original CLI filename is retained for compatibility. Inside a Codex session, `node bin/codex-usage-monitor.js conversation --json` reads `CODEX_THREAD_ID`. Add `--relay` only for a trusted, configured relay. [Status line integrations](docs/statusline-integrations.md).
+The original CLI filename is retained for compatibility. Inside a Codex session, `node bin/codex-usage-monitor.js conversation --json` reads `CODEX_THREAD_ID`. Add `--relay` only for a trusted, configured relay. [Status line integrations](docs/statusline-integrations.md).
 
 ## Build and test
 

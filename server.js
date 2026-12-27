@@ -102,12 +102,12 @@ function csvCell(value) {
   return `"${cell.replaceAll('"', '""')}"`
 }
 
-function exportUsage(res, result, params) {
+function buildExport(result, params) {
   const format = params.get('format') ?? 'csv', source = params.get('source') ?? 'all'
   const bounded = params.has('from') || params.has('to')
   const range = params.get('range') ?? (bounded ? 'custom' : '7d')
   if (!['csv', 'json'].includes(format) || !/^(all|custom|[1-9]\d{0,3}d)$/.test(range) ||
-      !['all', 'vscode', 'exec', 'subagent', 'cli', 'terminal'].includes(source)) return json(res, { error: 'Invalid export options' }, 400)
+      !['all', 'vscode', 'exec', 'subagent', 'cli', 'terminal'].includes(source)) return { error: 'Invalid export options' }
   function bound(name, fallback) {
     const raw = params.get(name)
     if (raw === null) return fallback
@@ -115,7 +115,7 @@ function exportUsage(res, result, params) {
   }
   const since = bound('from', range.endsWith('d') ? result.now - parseInt(range, 10) * 86400000 : -Infinity)
   const until = bound('to', Infinity)
-  if (!(since <= until) || (range === 'custom' && !bounded)) return json(res, { error: 'Invalid export interval' }, 400)
+  if (!(since <= until) || (range === 'custom' && !bounded)) return { error: 'Invalid export interval' }
   const rows = []
   for (const s of result.sessions) {
     if (source === 'terminal' ? !['cli', 'exec'].includes(s.source) : source !== 'all' && source !== s.source) continue
@@ -127,10 +127,17 @@ function exportUsage(res, result, params) {
         durationMs: t.durationMs, ttftMs: t.ttftMs, tps: t.tps, toolCallCount: t.toolCallCount })
     }
   }
-  res.setHeader('Content-Disposition', `attachment; filename="codex-usage-${range}.${format}"`)
-  if (format === 'json') return json(res, rows)
+  const name = `codex-usage-${range}.${format}`
+  if (format === 'json') return { name, mimeType: 'application/json', text: JSON.stringify(rows) }
   const lines = [columns.join(','), ...rows.map(row => columns.map(key => csvCell(row[key])).join(','))]
-  res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8' }).end(lines.join('\r\n') + '\r\n')
+  return { name, mimeType: 'text/csv', text: lines.join('\r\n') + '\r\n' }
+}
+
+function exportUsage(res, result, params) {
+  const file = buildExport(result, params)
+  if (file.error) return json(res, { error: file.error }, 400)
+  res.setHeader('Content-Disposition', `attachment; filename="${file.name}"`)
+  res.writeHead(200, { 'Content-Type': file.mimeType + '; charset=utf-8' }).end(file.text)
 }
 
 function createServer({ demo = process.env.CODEX_USAGE_MONITOR_DEMO === '1',
@@ -278,4 +285,4 @@ if (require.main === module) {
   const port = Number(process.env.USAGE_PORT || (demo ? 48732 : 48731))
   createDesktopServer(demo).listen(port, host)
 }
-module.exports = { createServer, createDesktopServer }
+module.exports = { createServer, createDesktopServer, overview, computeOverviewEtag, buildExport }

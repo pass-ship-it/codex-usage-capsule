@@ -14,7 +14,9 @@ import { ConsumptionView } from './views/ConsumptionView'
 import { DetailsView } from './views/DetailsView'
 import { SettingsView } from './views/SettingsView'
 import { I18nContext, createI18n, resolveLang } from './utils/i18n'
+import { usageApp } from './utils/dashboardTransport'
 
+if (usageApp) document.documentElement.dataset.usagePanel = ''
 const views = { overview: OverviewView, consumption: ConsumptionView, details: DetailsView, settings: SettingsView }
 const initialTheme = ['dark', 'light', 'system'].includes(document.documentElement.dataset.theme)
   ? document.documentElement.dataset.theme : 'dark'

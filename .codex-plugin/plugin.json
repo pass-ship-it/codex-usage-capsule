@@ -1,6 +1,6 @@
 {
   "name": "codex-usage-monitor",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Windows status strip for Codex Desktop with per-chat context, generation speed, optional relay billing and a local dashboard.",
   "author": {
     "name": "pass-ship-it (based on linqopsx and Shaa-Yyu)"
@@ -17,15 +17,17 @@
     "cost"
   ],
   "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Codex Usage Capsule",
-    "shortDescription": "在 Windows 上跟随当前对话显示速度和上下文，可选中转站美元实扣。",
+    "shortDescription": "从自定义边栏打开用量面板，查看会话、上下文和费用估算。另含 Windows 独立浮层。",
     "longDescription": "Windows status strip for Codex Desktop with per-chat context, generation speed, optional relay billing and a local dashboard.",
     "developerName": "pass-ship-it",
     "category": "Developer Tools",
     "capabilities": [
       "Interactive",
-      "Read"
+      "Read",
+      "Write"
     ],
     "websiteURL": "https://github.com/pass-ship-it/codex-usage-capsule",
     "defaultPrompt": [

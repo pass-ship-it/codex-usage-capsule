@@ -32,6 +32,9 @@ async function verify() {
   assert.ok(!fs.existsSync(path.join(cwd, 'node_modules')))
   assert.ok(!fs.existsSync(path.join(cwd, 'data', 'relay.json')))
   assert.ok(fs.existsSync(path.join(cwd, 'backend', 'relay-query.py')))
+  for (const file of ['.mcp.json', 'bin/sidebar-mcp.cjs', 'backend/sidebar.js', 'backend/sidebar-bridge.js']) {
+    assert.ok(fs.existsSync(path.join(cwd, file)), file)
+  }
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(cwd, 'hooks', 'hooks.json'), 'utf8')), { hooks: {} })
   const cli = pkg.bin['codex-usage-monitor']
   const listener = net.createServer().listen(0, '127.0.0.1')

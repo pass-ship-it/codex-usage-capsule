@@ -1,6 +1,6 @@
 {
   "name": "codex-usage-monitor",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Windows status strip for Codex Desktop with per-chat context, generation speed, optional relay billing and a local dashboard.",
   "license": "GPL-3.0-only",
   "repository": {
@@ -26,6 +26,7 @@
   },
   "files": [
     ".codex-plugin/",
+    ".mcp.json",
     "assets/",
     "backend/",
     "bin/",
@@ -55,7 +56,7 @@
     "start": "node server.js",
     "build": "node capsule/build.cjs && esbuild src/main.jsx --bundle --minify --outfile=app.js --loader:.woff2=dataurl --loader:.svg=dataurl --jsx=automatic",
     "prepublishOnly": "pnpm run build",
-    "install:plugin": "node scripts/install-codex-plugin.mjs --name codex-usage-capsule --register",
+    "install:plugin": "node scripts/install-codex-plugin.mjs --sidebar",
     "test": "node --test tests/*.test.mjs",
     "verify:pack": "node tests/verify-pack.mjs",
     "notices": "node scripts/collect-licenses.cjs"

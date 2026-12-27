@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "usage-capsule": {
+      "command": "node",
+      "args": ["./bin/sidebar-mcp.cjs"],
+      "cwd": "."
+    }
+  }
+}
