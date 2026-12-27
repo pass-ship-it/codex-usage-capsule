@@ -1,5 +1,7 @@
 # Build a Windows release
 
+Maintainers can also select **Actions → Publish Windows release → Run workflow** on `main`. Review the version, license notices and [release notes](release-notes.md) before doing so. This manual workflow builds, tests and publishes the checked-out commit. It does not overwrite an existing release. The steps below describe a local build.
+
 Start with a clean checkout of the desired tag on Windows x64. Use the versions listed in the [build instructions](../README.md#build-and-test). Run the build, license collection and tests there. Windows PowerShell 5.1 must allow the local test scripts to run. If using PowerShell 7, pass the current execution policy to child processes before testing with `$env:PSExecutionPolicyPreference = (Get-ExecutionPolicy).ToString()`.
 
 Verify that the version in the manifest matches the package, review the tracked files and commit the source changes. Run the following from the repository root.
